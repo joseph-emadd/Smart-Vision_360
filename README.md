@@ -1,6 +1,6 @@
 # 🏗️ Smart Vision 360
 
-**AI construction-site monitoring from 360° photos.** Graduation project, B.Sc. Computer Science (AI & Data Science), Modern Academy Cairo. *In progress.*
+**AI construction-site monitoring from 360° photos.** Graduation project, B.Sc. Computer Science, Modern Academy Cairo. *In progress.*
 
 A site engineer walks the site with a 360° camera. The system stores each visit, finds structural elements such as concrete columns, checks them for tilt and cracks, compares visits over time, and shows progress and issues on a web dashboard.
 
@@ -55,6 +55,21 @@ The main lesson: a high score on a public dataset says little until the model is
 4. Writes one JSON/CSV row per column: ID, class, tilt angle, number and type of defects.
 
 The tilt math has been checked on synthetic columns with known angles. Running the full pipeline on real 360° site photos is the next step.
+
+## Model weights
+
+`weights/best.pt` is the **column segmentation model** (v3 above): YOLO11s-seg, 2 classes (Complete Column, Under Construction Column), trained for 125 epochs at 640×640.
+
+```bash
+pip install ultralytics
+```
+
+```python
+from ultralytics import YOLO
+
+model = YOLO("weights/best.pt")
+results = model.predict("site_photo.jpg", conf=0.25, save=True)  # saves the image with column masks
+```
 
 ## Status
 
