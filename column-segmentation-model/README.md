@@ -58,6 +58,8 @@ To retrain, download the dataset (YOLOv8 format), unzip it inside `training/`, a
 
 ## Version history
 
+Only the current model (v4) is stored in this repository.
+
 | Version | Data | Result | What we learned |
 |---|---|---|---|
 | v1: YOLO11s detection | Mendeley *Concrete Column Images* (501 images, mostly building façades from far away) | mAP50 0.991, mAP50-95 0.807 on its own validation set | Near-perfect score, but poor on our close-up site photos: the dataset did not look like real sites |
@@ -73,8 +75,7 @@ The main lesson: a high score on a public dataset says little until the model is
 
 | Path | Content |
 |---|---|
-| `weights/best.pt` | **v4 (current)**, YOLO26m-seg, use `imgsz=1024` |
-| `weights/v3_yolo11s/` | v3, YOLO11s-seg, 125 epochs at 640×640 |
+| `weights/best.pt` | The trained model (v4, YOLO26m-seg), use `imgsz=1024` |
 | `training/column_segmentation_training.ipynb` | Training, evaluation and label audit |
 | `training/make_split.py` | Scene-aware train / val / test split |
 | `training/split_manifest.csv` | The exact split used |

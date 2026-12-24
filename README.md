@@ -57,7 +57,7 @@ Smart-Vision_360/
 ├── README.md
 └── column-segmentation-model/
     ├── README.md      results, limits and how to use the model
-    ├── weights/       trained models (v4 current, v3 previous)
+    ├── weights/       trained model (best.pt)
     ├── training/      notebooks and the data split
     └── results/       curves, confusion matrix, sample prediction
 ```
