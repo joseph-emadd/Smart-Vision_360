@@ -71,6 +71,8 @@ Test set: 74 photos, 282 columns, no scene shared with training.
 
 ![Column segmentation on a site photo](column_model/results/sample_prediction.jpg)
 
+*Hand-picked example: 14 columns detected in one site photo, near and far (cropped).*
+
 **Limits**
 
 - Under Construction has only 5 columns in the test set and 5 in validation, so its score is very unstable. More labelled examples are needed.
