@@ -21,7 +21,7 @@ AI pipeline
   1. Pre-processing (OpenCV)
   2. Column segmentation (YOLO26-seg)
   3. Tilt measurement from each column mask
-  4. Crack / damage segmentation inside each column
+  4. Crack segmentation inside each column
   5. Change detection between two visits (planned: ChangeFormer)
   6. Rule engine → progress % per area
         ↓
@@ -30,12 +30,12 @@ Web dashboard: progress, defects, reports per visit
 
 ## AI results so far
 
-The models are trained with Ultralytics YOLO. The current column model (v4, YOLO26m-seg) is trained on photos of two construction sites; the concrete damage model is YOLO11 trained on public data.
+The models are trained with Ultralytics YOLO. The current column model (v4, YOLO26m-seg) is trained on photos of two construction sites; the crack model is YOLO11, and a new version is being trained.
 
 | Model | Task | Classes | Result |
 |---|---|---|---|
 | [Column segmentation](column-segmentation-model/) | Instance segmentation | Complete column, Under-construction column | v4: mask mAP50 **0.91** (validation), **0.82** (test) |
-| Concrete damage | Instance segmentation | 15 damage types (cracks and other defects) | Mask mAP50 **≈ 0.86** |
+| Crack segmentation | Instance segmentation | Crack | In progress: a new version is being trained, results will be added when it is tested |
 
 ![Columns detected in a site photo](column-segmentation-model/results/sample_prediction.jpg)
 
@@ -74,7 +74,7 @@ Smart-Vision_360/
 - [x] Idea, architecture and first defense
 - [x] Column segmentation model
 - [x] Web demo of the column model
-- [x] Concrete damage segmentation model
+- [ ] Crack segmentation model (new version in training)
 - [x] Tilt and crack analysis script
 - [x] Run the pipeline on real 360° site photos
 - [ ] Compare tilt and crack results with on-site measurements
@@ -86,7 +86,7 @@ Smart-Vision_360/
 
 | Member | Role |
 |---|---|
-| **Joseph Emad** | Team leader, AI (column and concrete damage models, tilt and crack pipeline) |
+| **Joseph Emad** | Team leader, AI (column and crack models, tilt and crack pipeline) |
 | Salma Mohamed | AI (crack detection) |
 | Karmina Ayman | Backend |
 | Salwa Hesham | Frontend / web dashboard |
