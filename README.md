@@ -41,25 +41,28 @@ The models are trained with Ultralytics YOLO. The current column model (v4, YOLO
 
 ### Tilt and crack pipeline
 
-The pipeline script (not in this repository yet) runs the whole analysis on one image:
+[`smart_vision_pipeline.py`](inspection-pipeline/) runs the whole analysis on a 360° photo:
 
-1. Segments every column.
-2. Fits the main axis of each column mask and measures its angle from vertical (tilt).
-3. Runs the damage model and keeps only the defects that fall inside each column.
-4. Writes one JSON/CSV row per column: ID, class, tilt angle, number and type of defects.
+1. Splits the panorama into 6 views and segments every column, counting each one once.
+2. Measures the tilt of each column in 3D and corrects for the tilt of the camera.
+3. Looks for cracks inside the close columns, at full resolution.
+4. Saves annotated images, a JSON file and a CSV with one row per column.
 
-The tilt math has been checked on synthetic columns with known angles. Running the full pipeline on real 360° site photos is the next step.
+The tilt math has been checked on synthetic columns with known angles, and the pipeline has been run on 164 real 360° photos. The tilt and crack results have not been compared with on-site measurements yet.
 
 ## Repository structure
 
 ```text
 Smart-Vision_360/
 ├── README.md
-└── column-segmentation-model/
-    ├── README.md      results, limits and how to use the model
-    ├── weights/       trained model (best.pt)
-    ├── training/      notebooks and the data split
-    └── results/       curves, confusion matrix, sample prediction
+├── column-segmentation-model/
+│   ├── README.md      results, limits and how to use the model
+│   ├── weights/       trained model (best.pt)
+│   ├── training/      notebooks and the data split
+│   └── results/       curves, confusion matrix, sample prediction
+└── inspection-pipeline/
+    ├── README.md      how to run it and what it outputs
+    └── smart_vision_pipeline.py
 ```
 
 ## Status
@@ -68,7 +71,8 @@ Smart-Vision_360/
 - [x] Column segmentation model
 - [x] Concrete damage segmentation model
 - [x] Tilt and crack analysis script
-- [ ] Run the pipeline on real 360° site visits
+- [x] Run the pipeline on real 360° site photos
+- [ ] Compare tilt and crack results with on-site measurements
 - [ ] Change detection between visits
 - [ ] Area / progress measurement (scope being agreed with the supervisor)
 - [ ] Integration with the backend, Flutter app and web dashboard
