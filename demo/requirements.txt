@@ -1,0 +1,8 @@
+# CPU-only PyTorch on Linux (Python 3.12), so the server does not download the GPU packages
+torch @ https://download.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl ; sys_platform == "linux"
+torchvision @ https://download.pytorch.org/whl/cpu/torchvision-0.29.1%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl ; sys_platform == "linux"
+torch ; sys_platform != "linux"
+torchvision ; sys_platform != "linux"
+ultralytics==8.4.254
+streamlit==1.69.0
+pi-heif==1.4.0
