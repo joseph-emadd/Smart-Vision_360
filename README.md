@@ -2,6 +2,8 @@
 
 **AI construction-site monitoring from 360° photos.** Graduation project, B.Sc. Computer Science, Modern Academy Cairo. *In progress.*
 
+**[Try the column model in your browser](https://smart-vision-360.streamlit.app/)**: upload a site photo and see the columns it finds. The free server sleeps when unused, so the first load can take a while.
+
 A site engineer walks the site with a 360° camera. The system stores each visit, finds structural elements such as concrete columns, checks them for tilt and cracks, compares visits over time, and shows progress and issues on a web dashboard.
 
 ## Why
@@ -60,15 +62,18 @@ Smart-Vision_360/
 │   ├── weights/       trained model (best.pt)
 │   ├── training/      notebooks and the data split
 │   └── results/       curves, confusion matrix, sample prediction
-└── inspection-pipeline/
-    ├── README.md      how to run it and what it outputs
-    └── smart_vision_pipeline.py
+├── inspection-pipeline/
+│   ├── README.md      how to run it and what it outputs
+│   └── smart_vision_pipeline.py
+├── demo/              web demo (Streamlit)
+└── packages.txt       system packages for the demo server
 ```
 
 ## Status
 
 - [x] Idea, architecture and first defense
 - [x] Column segmentation model
+- [x] Web demo of the column model
 - [x] Concrete damage segmentation model
 - [x] Tilt and crack analysis script
 - [x] Run the pipeline on real 360° site photos

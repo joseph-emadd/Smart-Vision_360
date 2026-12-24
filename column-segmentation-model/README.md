@@ -8,6 +8,8 @@ Finds concrete columns in construction-site photos and outlines each one with a 
 
 *Hand-picked example: 14 columns detected in one site photo, near and far (cropped).*
 
+**[Try it in your browser](https://smart-vision-360.streamlit.app/)**
+
 ## Quick start
 
 Run from this folder:
